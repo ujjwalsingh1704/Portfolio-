@@ -36,7 +36,7 @@ src/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/ujjwalsingh1704/Portfolio.git
+git clone https://github.com/ujjwalsingh1704/Portfolio-.git
 ```
 
 ### Install Dependencies
@@ -63,7 +63,7 @@ Add screenshots of your portfolio here.
 
 ## 🌐 Live Demo
 
-[View Portfolio](YOUR_DEPLOYMENT_LINK)
+[View Portfolio](https://portfolio-lte9.vercel.app/)
 
 ## 👨‍💻 About Me
 
