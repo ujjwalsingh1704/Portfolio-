@@ -156,8 +156,7 @@ function Contact() {
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash);
-  const isEventRoute = hash => hash === '#events' || /^#event\/[a-z0-9-]+$/.test(hash);
-  const isPageRoute = hash => isEventRoute(hash) || hash === '#journey';
+  const isPageRoute = hash => hash === '#journey-page' || hash === '#events-page' || /^#event\/[a-z0-9-]+$/.test(hash);
   useEffect(() => {
     const onHash = () => setRoute(window.location.hash);
     window.addEventListener('hashchange', onHash);
@@ -170,5 +169,5 @@ export default function App() {
     });
     return () => cancelAnimationFrame(frame);
   }, [route]);
-  return <><Header /><main>{route === '#journey' ? <Journey /> : isEventRoute(route) ? <Events route={route} /> : <><Hero /><Work /><About /></>}</main><Contact /></>;
+  return <><Header /><main>{route === '#journey-page' ? <Journey standalone /> : route === '#events-page' ? <Events route="#events" standalone /> : isPageRoute(route) ? <Events route={route} standalone /> : <><Hero /><Work /><About /><Journey /><Events route="#events" /></>}</main><Contact /></>;
 }
