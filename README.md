@@ -61,10 +61,6 @@ npm run build
 
 Add screenshots of your portfolio here.
 
-## 🌐 Live Demo
-
-[View Portfolio](https://portfolio-lte9.vercel.app/)
-
 ## 👨‍💻 About Me
 
 I'm Ujjwal Singh, a Full Stack Developer passionate about building scalable web applications and continuously improving my problem-solving skills through Data Structures & Algorithms.
