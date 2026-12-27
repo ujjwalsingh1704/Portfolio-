@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const owner = 'ujjwalsingh1704';
-const repo = 'Portfolio';
+const repo = 'Portfolio-';
 const marker = '<!-- portfolio-event -->';
 const api = `https://api.github.com/repos/${owner}/${repo}/issues`;
 
@@ -139,7 +139,7 @@ function EventCard({ event }) {
   </article>;
 }
 
-export default function Events({ route }) {
+export default function Events({ route, standalone = false }) {
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState('loading');
   const [retry, setRetry] = useState(0);
@@ -170,7 +170,7 @@ export default function Events({ route }) {
     return () => controller.abort();
   }, [number, featured, retry]);
   const detail = featured || (number ? events.find(e => String(e.number) === number) : null);
-  return <section className="events-page content-section">
+  return <section id={number || standalone ? undefined : 'events'} className="events-page content-section">
     {number ? <><a className="pill" href="#events">← All events</a>
       {status === 'ready' && detail && <article className="event-detail">
         <span className="eyebrow">Event</span><h1>{detail.name}</h1>
@@ -182,8 +182,9 @@ export default function Events({ route }) {
         )}</div> : detail.photo && <img src={detail.photo} alt={`${detail.name} event`} />}
       </article>}
       {status === 'ready' && !detail && <p>Event not found.</p>}
-    </> : <><span className="eyebrow">Portfolio journal</span><h1>Events</h1>
+    </> : <><span className="eyebrow">Portfolio journal</span>{standalone ? <h1>Events</h1> : <h2 className="events-heading">Events</h2>}
       <p>Hackathons, meetups and moments along the way.</p><PublishEvent />
+      {!standalone && <a className="pill section-link" href="#events-page">Open events page ↗</a>}
       <div className="event-grid">{[...featuredEvents, ...events].map(event =>
         <EventCard key={event.number} event={event} />)}</div>
     </>}
