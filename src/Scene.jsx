@@ -1,6 +1,7 @@
 import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Astronaut } from './components/Astronaut';
+import AboutDancer from './components/AboutDancer';
 import { projects } from './projects';
 import * as THREE from 'three';
 
@@ -168,19 +169,12 @@ export default function Scene({ progress }) {
 }
 
 function AboutRig() {
-  const progress = useRef(.18);
-  const model = useRef();
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera }) => {
     camera.lookAt(0, .05, 0);
-    if (model.current && !reducedMotion()) {
-      model.current.rotation.y = Math.sin(clock.elapsedTime * 1.2) * .3;
-    }
   });
   return <group>
     <Platform />
-    <group ref={model}><group scale={.48} rotation={[0, 0, Math.PI]}>
-      <Suspense fallback={null}><Astronaut scale={.38} danceProgress={progress} /></Suspense>
-    </group></group>
+    <Suspense fallback={null}><AboutDancer /></Suspense>
   </group>;
 }
 
