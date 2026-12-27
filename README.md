@@ -72,8 +72,8 @@ I'm Ujjwal Singh, a Full Stack Developer passionate about building scalable web 
 ## 📫 Connect With Me
 
 * GitHub: https://github.com/ujjwalsingh1704
-* LinkedIn: YOUR_LINKEDIN_URL
-* Email: YOUR_EMAIL
+* LinkedIn: [Ujjwal Singh](https://www.linkedin.com/in/ujjwal-singh-956153281/)
+* Email: [maharishisingh1703@gmail.com](mailto:maharishisingh1703@gmail.com)
 
 ## ⭐ Support
 
