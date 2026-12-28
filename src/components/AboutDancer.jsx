@@ -12,9 +12,18 @@ export default function AboutDancer() {
   const rig = useMemo(() => {
     // Each canvas needs its own skeleton and joint rotations.
     const model = clone(scene);
+    const skinnedMeshes = [];
+    const accessories = new Set(['Plane_0', 'Cube009_0', 'Cube011_0']);
     const joints = {};
     model.traverse((object) => {
       if (object.isBone) joints[object.name.replace(/[^a-z0-9]/gi, '').toLowerCase()] = object;
+      if (object.isSkinnedMesh) {
+        // The source artwork includes a keyboard, instruments and floating debris.
+        // Keep the astronaut and backpack for the About and Journey scenes.
+        if (accessories.has(object.name)) object.visible = false;
+        object.frustumCulled = false;
+        skinnedMeshes.push(object);
+      }
     });
     const names = [
       'spine', 'upper_arm.L', 'upper_arm.R', 'forearm.L', 'forearm.R',
@@ -24,7 +33,7 @@ export default function AboutDancer() {
       const bone = joints[(name + '_metarig').replace(/[^a-z0-9]/gi, '').toLowerCase()];
       return [name, bone && { bone, rest: bone.quaternion.clone() }];
     }));
-    return { model, bones, axis: new Vector3(), parent: new Quaternion(), turn: new Quaternion() };
+    return { model, bones, skinnedMeshes, axis: new Vector3(), parent: new Quaternion(), turn: new Quaternion() };
   }, [scene]);
 
   useFrame(({ clock }) => {
@@ -54,6 +63,10 @@ export default function AboutDancer() {
     swing('thigh.R', 1, 0, 0, -beat * .22);
     swing('shin.L', 1, 0, 0, Math.max(0, -beat) * .2);
     swing('shin.R', 1, 0, 0, Math.max(0, beat) * .2);
+    // Refresh the cloned rig before rendering, including its skin matrices.
+    dancer.current.updateWorldMatrix(true, false);
+    dancer.current.updateMatrixWorld(true);
+    rig.skinnedMeshes.forEach(mesh => mesh.skeleton.update());
   });
 
   // The model is Y-up. Its feet sit just above the platform at y = -1.04.
