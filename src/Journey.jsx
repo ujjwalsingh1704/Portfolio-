@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AboutScene } from './Scene';
+import { JourneyScene } from './Scene';
 
 const milestones = [
   { date: '2025', title: 'UI/UX Designer & Design Head', place: 'Google Developer Club · NMIT, Bengaluru' },
@@ -19,7 +19,7 @@ export default function Journey({ standalone = false }) {
     <div className="journey-art" aria-hidden="true">
       <div className="journey-moon" />
       <div className="journey-symbols"><span>{'{ }'}</span><span>✦</span><span>{'</>'}</span><span>∑</span></div>
-      <div className="journey-character">{visible && <AboutScene />}</div>
+      <div className="journey-character">{visible && <JourneyScene />}</div>
     </div>
     <div className="journey-content">
       <span className="eyebrow">Ujjwal Singh</span>{standalone ? <h1>My journey</h1> : <h2>My journey</h2>}
