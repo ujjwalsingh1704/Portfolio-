@@ -186,3 +186,66 @@ export function AboutScene() {
     <Water /><AboutRig />
   </Canvas></SceneBoundary>;
 }
+
+
+function JourneyTravelRig() {
+  const traveler = useRef();
+  const viewport = useThree(state => state.viewport);
+  const materials = useMemo(() => ({ copies: new Map(), owned: new Set() }), []);
+  useEffect(() => () => {
+    materials.owned.forEach(material => material.dispose());
+  }, [materials]);
+
+  useFrame(({ camera, clock }) => {
+    camera.lookAt(0, .05, 0);
+    const group = traveler.current;
+    if (!group) return;
+    const reduced = reducedMotion();
+    const phase = reduced ? .5 : (clock.elapsedTime / 12) % 1;
+    const travel = phase * phase * (3 - 2 * phase);
+    const edge = Math.min(1, phase / .10, (1 - phase) / .10);
+    const fade = reduced ? 1 : edge * edge * (3 - 2 * edge);
+    const scale = Math.min(.9, Math.max(.42, viewport.width / 5.6));
+    const span = Math.max(.08, viewport.width / 2 - 1.4 * scale - .18);
+    group.position.set((travel * 2 - 1) * span, -1.04 * (1 - scale), -.45 + travel * .9);
+    group.scale.setScalar(scale);
+    group.rotation.y = .7;
+    group.traverse(object => {
+      if (!object.material) return;
+      const prepare = original => {
+        if (materials.owned.has(original)) return original;
+        let copy = materials.copies.get(original);
+        if (!copy) {
+          copy = original.clone();
+          copy.transparent = true;
+          copy.userData.baseOpacity = original.opacity;
+          materials.copies.set(original, copy);
+          materials.owned.add(copy);
+        }
+        return copy;
+      };
+      object.material = Array.isArray(object.material)
+        ? object.material.map(prepare) : prepare(object.material);
+      const applyFade = material => {
+        material.opacity = material.userData.baseOpacity * fade;
+        material.depthWrite = fade > .98;
+      };
+      if (Array.isArray(object.material)) object.material.forEach(applyFade);
+      else applyFade(object.material);
+    });
+  });
+
+  return <group ref={traveler}>
+    <Platform />
+    <Suspense fallback={null}><AboutDancer /></Suspense>
+  </group>;
+}
+
+export function JourneyScene() {
+  return <SceneBoundary><Canvas camera={{ position: [0, 1.5, 6], fov: 43 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+    <ambientLight intensity={1.5} />
+    <directionalLight position={[3, 5, 4]} intensity={2.2} />
+    <pointLight position={[-3, 1, 1]} intensity={18} color="#75cfff" />
+    <Water /><JourneyTravelRig />
+  </Canvas></SceneBoundary>;
+}
