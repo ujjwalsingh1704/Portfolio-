@@ -122,3 +122,27 @@ h1,h2,h3,.hero-name{font-family:'Libre Caslon Display',Georgia,serif;font-weight
 #journey,#events{scroll-margin-top:0}
 
 .section-link{display:inline-flex;margin-top:20px}
+
+
+/* Keep the About artwork within a predictable frame on wide displays. */
+.about-character {
+  inset: auto;
+  left: 50%;
+  bottom: 2%;
+  width: min(94%, 740px);
+  height: min(68%, 620px);
+  transform: translateX(-50%);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%),
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.about-character > div { width: 100% !important; height: 100% !important; }
+@media (max-width: 850px) {
+  .about-character {
+    width: 100%;
+    height: 88%;
+    bottom: 0;
+  }
+  .code-name { top: 2%; }
+}
